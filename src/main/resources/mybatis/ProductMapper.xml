@@ -8,5 +8,14 @@
         select * from products
 
     </select>
+    
+    
+    <select id="selectProductById"
+        resultType="com.example.app.domain.Product">
+
+    SELECT * FROM products
+    WHERE product_id = #{productId}
+
+</select>
 
 </mapper>

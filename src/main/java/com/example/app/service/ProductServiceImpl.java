@@ -19,5 +19,10 @@ public class ProductServiceImpl implements ProductService{
 	@Override
 	public List<Product> searchAll(){
 	return productMapper.selectProducts();
-	}                    
+	}              
+	 @Override
+	    public Product searchById(int productId) {
+	        return productMapper.selectProductById(productId);
+	    }
+	
 }
