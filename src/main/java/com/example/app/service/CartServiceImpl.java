@@ -20,7 +20,18 @@ public class CartServiceImpl implements CartService{
 	
 	@Override
 	public List<CartItem>getCart(HttpSession session){
-		return null;
+		
+		List<CartItem> cart =
+				(List<CartItem>) session.getAttribute("cart");
+		
+		if(cart == null) {
+			
+			cart = new ArrayList<>();
+			session.setAttribute("cart",cart);
+		}
+		
+		
+		return cart;
 	}
 	
 	
