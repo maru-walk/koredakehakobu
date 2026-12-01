@@ -2,47 +2,108 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <title>これだけ運ぶ</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>これだけ運ぶ</title>
 
-    <style>
-        .product {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 500px;
-            padding: 20px;
-            border-bottom: 1px solid #ccc;
-        }
 
-        .product img {
-            width: 150px;
-            height: 150px;
-            object-fit: contain;
-        }
-    </style>
-
+	<link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
+	<!--ヘッダー-->
+	<header class="site-header">
+		<div class="header-inner">
+			<div class="brand">
+				<h1>これだけ運ぶ。</h1>
+				<p>暮らしの小さな宅配便</p>
+			</div>
+			<a class="header-cart" th:href="@{/cart}">
+				🛒 カート
+			</a>
+		</div>
+	</header>
 
-    <h1>これだけ運ぶ</h1>
-    <h2>商品一覧</h2>
+	<main>
+		<!--	メインビジュアル-->
+		<section class="hero">
+			<p class="hero-subtitle">必要なものを、必要なときに。</p>
 
-    <div class="product" th:each="product : ${products}">
+			<h2>今日は、無理して<br>
+				出かけなくていい。
+			</h2>
+			<p class="hero-description">
+				風邪の日も、外出が難しい日も。<br>
+				必要不可欠なものをお届け。
+			</p>
 
-        <div>
-            <h3 th:text="${product.productName}"></h3>
+		</section>
+		<!--商品一覧-->
+		<section class="products-section">
+			<h2>お届けする３つのセット</h2>
+			<div class="products">
+				<article class="product" th:each="product:${products}">
 
-            <p>
-                <span th:text="${product.price}"></span>円
-            </p>
-        </div>
+					<img th:src="${product.image}" th:alt="${product.productName}" class="product-image">
 
-        <img th:src="${product.image}"
-             th:alt="${product.productName}">
+					<div class="product-info">
+						<h3 th:text="${product.productName}">
 
-    </div>
+						</h3>
+						<p class="product-description" th:text="${product.description}">
+						</p>
+
+						<p class="product-price">
+							<span th:text="${product.price}">
+							</span>円
+
+						</p>
+						<!--後ほど商品追加フォームを作成-->
+						<form th:action="@{/cart/add}" method="post">
+
+							<!--商品idを保持する-->
+							<input type="hidden"
+							name="productId"
+							th:value="${product.productId}">
+							<!--数量を１～３個から選択する-->
+							<label>数量</label>
+							<select name="quantity">
+								<option value="1">1個</option>
+								<option value="2">2個</option>
+								<option value="3">3個</option>
+								
+							</select>
+							<!--カートに追加ボタン-->
+						<button type="submit">
+							
+							カートに追加
+						</button>
+						</form>
+					</div>
+
+				</article>
+
+			</div>
+
+			<!--	カートへのリンク-->
+			<div class="cart-link">
+
+				<a th:href="@{/cart}">
+					🛒 カートの中身を見る
+
+				</a>
+
+			</div>
+
+		</section>
+
+	</main>
+	<!--	フッター-->
+	<footer class="site-footer">
+		<p>
+			これだけ運ぶ。-暮らしに、ちょっとした安心を。
+		</p>
+	</footer>
 
 </body>
 
