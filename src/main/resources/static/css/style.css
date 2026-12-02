@@ -73,7 +73,7 @@ a{
 
 .hero-subtitle{
 	font-size: 14px;
-	color: 526b55;
+	color: #526b55;
 	margin-bottom: 16px;
 }
 .hero h2{
@@ -87,3 +87,165 @@ a{
 	font-size: 16px;
 	color: #526b55;
 }
+
+
+/*商品一覧*/
+
+.products-section {
+	
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 48px 24px;
+}
+
+.products-section h2{
+	font-size: 24px;
+	margin-bottom: 24px;
+}
+
+.products {
+	display: grid;
+	grid-template-columns: repeat(3,1fr);
+	gap: 24px;
+}
+
+/*商品カード*/
+
+.product {
+	background-color: #fff;
+	border: 1px solid #e0e5dc;
+	border-radius: 12px;
+	overflow: hidden;
+	
+	display: flex;
+	flex-direction: column;
+}
+
+.product-image {
+	width: 100%;
+	aspect-ratio: 4/3;
+	object-fit: contain;
+	background-color:#fff;
+	display: block;
+}
+
+.product-info {
+	padding: 20px;
+	flex: 1;
+	
+	display: flex;
+	flex-direction: column;
+}
+
+.product-info h3{
+	font-size: 20px;
+	margin-bottom: 8px;
+}
+
+.product-description {
+	font-size: 14px;
+	color: #66736b;
+	margin-bottom: 16px;
+}
+
+.product-price{
+	font-size:24px;
+	font-weight: 700;
+	margin-top: auto;
+	margin-bottom:16px;
+}
+
+/*商品追加フォーム*/
+
+.product-info form {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.product-info label {
+	font-size: 14px;
+	color: #526b55;
+}
+
+.product-info select {
+	width: 100%;
+	padding: 12px;
+	border:1px solid #cbd5c9;
+	border-radius: 8px;
+	background-color:#fff;
+	color: #294c3a;
+	font-family: inherit;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.product-info button {
+	width: 100%;
+	padding: 12px;
+	border: none;
+	border-radius: 8px;
+	background-color: #426b53;
+	color: #fff;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+
+.product-info button:hover {
+	background-color: #294c3a;
+}
+
+/*カートへのリンクの装飾*/
+
+.cart-link{
+	margin-top: 32px;
+	text-align: center;
+}
+.cart-link a {
+	display: inline-block;
+	padding: 14px 32px;
+	border: 1px solid #426b53;
+	border-radius: 8px;
+	color: #345849;
+	font-weight: 600;
+	transition: background-color 0.2s;
+}
+
+.cart-link a:hover {
+	background-color: #e7eee3;
+}
+
+/*フッター*/
+
+.site-footer {
+background-color: #e7eee3;
+padding: 24px;
+text-align: center;
+}
+
+.site-footer p {
+	font-size: 13px;
+	color: #526b55;
+}
+
+
+/*デスクトップファーストのため、タ*/
+/*ブレット→モバイルの見た目にする*/
+
+/*画面幅が900px以下の場合に適用*/
+@media(max-width: 900px){
+	.products {
+/*	商品を２列に並べる*/
+grid-template-columns: repeat(2.1fr);
+/*商品間の余白を狭くする*/
+gap: 20px;
+	}	
+}
+
+/*スマートフォン対応*/
+/*画面幅が600px以下の場合に適用*/
+
+@media()
