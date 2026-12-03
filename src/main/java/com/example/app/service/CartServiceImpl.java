@@ -69,4 +69,25 @@ public class CartServiceImpl implements CartService{
 		
 	}//addItemメソッドの終了
 	
+	@Override
+	public int getTotalAmount(HttpSession session) {
+		
+		//カート内の商品情報を取得する
+		List<CartItem> cart = getCart(session);
+		
+		//合計金額の初期値を設定する
+		int total = 0;
+		
+		//商品を1件ずつ取り出す
+		for(CartItem item:cart) {
+			
+			total += item.getSubtotal();
+		}
+		return total;
+		
+	}
+	
+	
+	
+	
 }//CartServiceImplクラスの終了

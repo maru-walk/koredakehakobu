@@ -25,8 +25,19 @@ public class CartController {
 	
 	@GetMapping
 	public String showCart(Model model,HttpSession session) {
+		
+//		カート内の商品情報を取得する
 		List<CartItem> cart = cartService.getCart(session);
+		
+		
+//		★追加：合計金額を取得する
+		int totalAmount = cartService.getTotalAmount(session);
+		
+//		カート情報をHTMLに渡す
 		model.addAttribute("cart",cart);
+		
+//		追加　合計金額をHTMLに渡す
+		model.addAttribute("totalAmount",totalAmount);
 		
 		return "cart";
 	}
