@@ -10,7 +10,7 @@
 <h1>ショッピングカート</h1>
 <p th:if="${#lists.isEmpty(cart)}">
 カートに商品が入っていません。	
-	<p>
+	</p>
 
 
 <!--カート内の商品を繰り返し表示する-->
@@ -24,9 +24,22 @@
 	単価：<span th:text="${item.price}"></span>円
 </p>
 
-<p>
-	数量：<span th:text="${item.quantity}"></span>個
-</p>
+
+<form th:action="@{/cart/update}" method="post">
+	<input type ="hidden" name="productId" 
+	th:value="${item.productId}">
+	
+	<label>数量:</label>
+	<select name="quantity">
+		<option value="1" th:selected="${item.quantity == 1}">1個</option>
+		<option value="2" th:selected="${item.quantity == 2}">2個</option>
+		<option value="3" th:selected="${item.quantity == 3}">3個</option>
+	</select>
+	
+	<button type="submit">変更する</button>
+	
+	
+</form>
 
 <!--商品ごとの小計-->
 
@@ -40,7 +53,7 @@
 
 <!--ここに合計金額の表示処理を追加する-->
 
-<h2 th:unless="${#lists.isEmpty(products)}">
+<h2 th:unless="${#lists.isEmpty(cart)}">
 	合計金額：<span th:text="${totalAmount}"></span>円
 </h2>
 
