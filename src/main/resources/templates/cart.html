@@ -2,11 +2,50 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ショッピングカート</title>
 </head>
 <body>
 
-<h1 th:text="このページは：+title+です"></h1>
-<p>このページは：[[title]]です</p>
+<h1>ショッピングカート</h1>
+
+
+<!--カート内の商品を繰り返し表示する-->
+<div th:each="item:${cart}">
+	
+<!--商品名-->
+<h2 th:text="${item.productName}"></h2>
+	
+<!--商品の単価-->
+<p>
+	単価：<span th:text="${item.price}"></span>円
+</p>
+
+<p>
+	数量：<span th:text="${item.quantity}"></span>個
+</p>
+
+<!--商品ごとの小計-->
+
+<p>
+	小計：<span th:text="${item.subtotal}"></span>円
+</p>
+
+<hr>
+
+</div>
+
+<!--ここに合計金額の表示処理を追加する-->
+
+<h2>
+	合計金額：<span th:text="${totalAmount}"></span>円
+</h2>
+
+<!--商品一覧画面に戻る-->
+
+<a th:href="@{/}">お買い物を続ける</a>
+
+
+
 </body>
 </html>
