@@ -40,7 +40,7 @@
 
 <!--ここに合計金額の表示処理を追加する-->
 
-<h2>
+<h2 th:unless="${#lists.isEmpty(products)}">
 	合計金額：<span th:text="${totalAmount}"></span>円
 </h2>
 

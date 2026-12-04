@@ -12,6 +12,6 @@ public interface CartService {
 	
 	int getTotalAmount(HttpSession session);
 	
-	//合計
+	void updateQuantity(int productId,int quantity,HttpSession session);
 	
 }

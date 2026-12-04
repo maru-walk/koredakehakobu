@@ -87,6 +87,27 @@ public class CartServiceImpl implements CartService{
 		
 	}
 	
+	@Override
+	public void updateQuantity(int productId,int quantity,HttpSession session) {
+		if(quantity<=0) {
+			return;
+		}
+		List<CartItem> cart = getCart(session);
+		for(CartItem item : cart) {
+			
+			if(item.getProductId() == productId) {
+				
+				item.setQuantity(quantity);
+				
+				return;
+				
+			}
+			
+			
+		}
+		
+	}
+	
 	
 	
 	
