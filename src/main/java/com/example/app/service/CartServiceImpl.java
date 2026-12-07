@@ -87,6 +87,12 @@ public class CartServiceImpl implements CartService{
 		
 	}
 	
+	@Override
+	public void removeItem(int productId, HttpSession session) {
+		List<CartItem> cart =getCart(session);
+		cart.removeIf(item -> item.getProductId() == productId);
+	}
+	
 	
 	
 	

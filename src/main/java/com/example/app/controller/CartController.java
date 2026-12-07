@@ -54,5 +54,13 @@ public class CartController {
 		return "redirect:/cart";
 	}
 	
+	@PostMapping("/remove")
+	public String removeItem(
+			@RequestParam("productId") int productId,
+			HttpSession session) {
+	cartService.removeItem(productId,session);
+	return "redirect:/cart";
+	}
+	
 
 }
