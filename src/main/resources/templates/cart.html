@@ -46,8 +46,16 @@
 	小計：<span th:text="${item.subtotal}"></span>円
 </p>
 
-<hr>
+<!--ここに削除用のFORMを追加する-->
 
+<form th:action="@{/cart/remove}" method="post">
+<input type="hidden" name ="productId"
+th:value="${item.productId}">
+
+<button type="submit">削除する</button>
+	
+</form>
+<hr>
 </div>
 
 <!--ここに合計金額の表示処理を追加する-->
