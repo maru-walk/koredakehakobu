@@ -4,26 +4,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ショッピングカート</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+	<!-- ヘッダー -->
+	<header class="site-header">
+
+	    <div class="header-inner">
+
+	        <div class="brand">
+
+	            <a th:href="@{/}">
+	                <h1>これだけ運ぶ。</h1>
+	                <p>暮らしの小さな宅配便</p>
+	            </a>
+
+	        </div>
+
+	        <a class="header-cart" th:href="@{/cart}">
+	            🛒 カート
+	        </a>
+
+	    </div>
+
+	</header>
+	<main class="cart-section">
 
 <h1>ショッピングカート</h1>
+
+<!--エラーメッセージの表示-->
+<p th:if="${errorMessage != null}"
+   th:text="${errorMessage}"
+	class="error-message"
+	role="alert">
+	
+</p>
+
 <p th:if="${#lists.isEmpty(cart)}">
     カートに商品が入っていません。
 </p>
 
 <!--カート内の商品を繰り返し表示する-->
-<div th:each="item:${cart}">
-	
+
+<div class="cart-item" th:each="item:${cart}">
+	<!-- 商品画像 -->
+	<img th:src="${item.image}"
+	     th:alt="${item.productName}"
+	     class="cart-item-image">
+		
 <!--商品名-->
+<div class="cart-item-info">
 <h2 th:text="${item.productName}"></h2>
 	
 <!--商品の単価-->
 <p>
-	単価：<span th:text="${item.price}"></span>円
+	単価：<span th:text="${#numbers.formatInteger(item.price, 1, 'COMMA')}"></span>円
 </p>
 
-<form th:action="@{/cart/update}" method="post">
+<form th:action="@{/cart/update}" method="post"
+class="cart-quantity-form">
 
     <input type="hidden" name="productId"
            th:value="${item.productId}">
@@ -40,35 +79,68 @@
 
 </form>
 
-<!--商品ごとの小計-->
 
-<p>
-	小計：<span th:text="${item.subtotal}"></span>円
-</p>
 
 <!--ここに削除用のFORMを追加する-->
+<!-- 商品カードの下部 -->
+<div class="cart-item-bottom">
 
-<form th:action="@{/cart/remove}" method="post">
-<input type="hidden" name ="productId"
-th:value="${item.productId}">
+    <!-- 商品の削除 -->
+    <form th:action="@{/cart/remove}"
+          method="post"
+          class="cart-remove-form">
 
-<button type="submit">削除する</button>
-	
-</form>
-<hr>
+        <input type="hidden" name="productId"
+               th:value="${item.productId}">
+
+        <button type="submit">削除する</button>
+
+    </form>
+
+    <!-- 商品ごとの小計 -->
+    <p class="cart-subtotal">
+        小計：
+        <span th:text="${#numbers.formatInteger(item.subtotal, 1, 'COMMA')}"></span>円
+    </p>
+
 </div>
 
-<!--ここに合計金額の表示処理を追加する-->
+</div>
 
-<h2 th:unless="${#lists.isEmpty(cart)}">
-    合計金額：<span th:text="${totalAmount}"></span>円
-</h2>
+</div> <!-- cart-item の終了 -->
 
-<!--商品一覧画面に戻る-->
+<!-- 合計金額・お買い物を続ける -->
 
-<a th:href="@{/}">お買い物を続ける</a>
+<div class="cart-summary">
+
+    <div class="cart-total"
+         th:unless="${#lists.isEmpty(cart)}">
+
+        <h2>合計金額</h2>
+
+        <p>
+            <span th:text="${#numbers.formatInteger(totalAmount, 1, 'COMMA')}"></span>円
+        </p>
+
+    </div>
+
+    <a th:href="@{/}" class="continue-shopping">
+        お買い物を続ける
+    </a>
+
+</div>
 
 
+</main>
+<!-- フッター -->
+
+<footer class="site-footer">
+
+    <p>
+        これだけ運ぶ。-暮らしに、ちょっとした安心を。
+    </p>
+
+</footer>
 
 </body>
 </html>

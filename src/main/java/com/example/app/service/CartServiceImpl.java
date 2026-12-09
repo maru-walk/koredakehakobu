@@ -2,6 +2,7 @@
 package com.example.app.service;
 
 import java.util.ArrayList;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 
 import jakarta.servlet.http.HttpSession;
@@ -44,11 +45,11 @@ public class CartServiceImpl implements CartService {
     // ② 商品の追加
 
     @Override
-    public void addItem(int productId, int quantity, HttpSession session) {
+    public boolean addItem(int productId, int quantity, HttpSession session) {
 
-        // 数量が0以下の場合は処理を終了する
-        if (quantity <= 0) {
-            return;
+        // 数量が0以下,もしくは3を超える場合は処理を終了する
+        if (quantity <= 0 || quantity>3) {
+            return false;
         }
 
         // 商品IDから商品情報を取得する
@@ -56,7 +57,7 @@ public class CartServiceImpl implements CartService {
 
         // 商品が存在しない場合は処理を終了する
         if (product == null) {
-            return;
+            return false;
         }
 
         // カート情報を取得する
@@ -66,10 +67,15 @@ public class CartServiceImpl implements CartService {
         for (CartItem item : cart) {
 
             if (item.getProductId() == productId) {
+//購入上限のチェック
+            	if(item.getQuantity()+ quantity>3) {
+            		return false;
+            	}
+                
+            	
+            	item.setQuantity(item.getQuantity() + quantity);
 
-                item.setQuantity(item.getQuantity() + quantity);
-
-                return;
+                return true;
 
             }
 
@@ -85,7 +91,7 @@ public class CartServiceImpl implements CartService {
         newItem.setQuantity(quantity);
 
         cart.add(newItem);
-
+        return true;
     }
 
 
@@ -115,12 +121,12 @@ public class CartServiceImpl implements CartService {
     // ④ 数量の変更
 
     @Override
-    public void updateQuantity(
+    public boolean updateQuantity(
             int productId, int quantity, HttpSession session) {
 
-        // 数量が0以下の場合は処理を終了する
-        if (quantity <= 0) {
-            return;
+        // 数量が0以下3より上の場合は処理を終了する
+        if (quantity <= 0 || quantity > 3) {
+            return false;
         }
 
         // カート情報を取得する
@@ -134,11 +140,13 @@ public class CartServiceImpl implements CartService {
                 // 指定された数量に変更する
                 item.setQuantity(quantity);
 
-                return;
+                return true;
 
             }
 
         }
+        //対象の商品が見つからなかった場合
+        return false;
 
     }
 

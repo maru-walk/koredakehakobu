@@ -346,3 +346,562 @@ padding: 20px 16px;
 font-size: 12px;
 }
 }
+/* =================================
+   カート画面
+================================= */
+
+/* カート全体のレイアウト */
+
+.cart-section {
+
+    /* カート全体の最大幅を指定する */
+    max-width: 1100px;
+
+    /* カート全体を画面の中央に配置する */
+    margin: 0 auto;
+
+    /* 上下と左右に余白を設ける */
+    padding: 48px 24px;
+
+}
+
+/* カート画面のタイトル */
+
+.cart-section h1 {
+
+    /* タイトルの文字サイズを指定する */
+    font-size: 28px;
+
+    /* タイトルの下に余白を設ける */
+    margin-bottom: 24px;
+
+}
+
+/* カート内の商品カード */
+
+.cart-item {
+
+    /* 背景を白色にする */
+    background-color: #fff;
+
+    /* カードに薄い枠線を付ける */
+    border: 1px solid #e0e5dc;
+
+    /* カードの角を丸くする */
+    border-radius: 12px;
+
+    /* カードの内側に余白を設ける */
+    padding: 24px;
+
+    /* カード同士の間に余白を設ける */
+    margin-bottom: 20px;
+
+    /* 商品画像と商品情報を横並びにする */
+    display: flex;
+
+    /* 商品画像と商品情報の間隔を指定する */
+    gap: 24px;
+
+    /* 商品画像と商品情報を上端で揃える */
+    align-items: flex-start;
+
+}
+
+
+/* カート内の商品画像 */
+
+.cart-item-image {
+
+    /* 画像の横幅を指定する */
+    width: 140px;
+
+    /* 画像の縦横比を正方形にする */
+    aspect-ratio: 1 / 1;
+
+    /* 画像の比率を保ったまま表示する */
+    object-fit: contain;
+
+    /* 画像が縮まないようにする */
+    flex-shrink: 0;
+
+    /* 画像の角を丸くする */
+    border-radius: 8px;
+
+}
+
+
+/* カート内の商品情報 */
+
+.cart-item-info {
+
+    /* 残りの横幅を商品情報に割り当てる */
+    flex: 1;
+
+    /* 内容によって横幅が広がりすぎるのを防ぐ */
+    min-width: 0;
+
+}
+
+
+/* カート内の商品名 */
+
+.cart-item-info h2 {
+
+    /* 商品名の文字サイズ */
+    font-size: 20px;
+
+    /* 商品名の下に余白を設ける */
+    margin-bottom: 8px;
+
+}
+
+/* カート内の数量変更フォーム */
+
+.cart-quantity-form {
+
+    /* ラベル・数量・ボタンを横並びにする */
+    display: flex;
+
+    /* 各要素の上下の位置を中央で揃える */
+    align-items: center;
+
+    /* 各要素の間に余白を設ける */
+    gap: 8px;
+
+    /* 横幅が足りない場合は折り返す */
+    flex-wrap: wrap;
+
+    /* フォームの上下に余白を設ける */
+    margin: 12px 0;
+
+}
+
+/* カート内の数量選択欄 */
+
+.cart-quantity-form select {
+
+    /* 内側の余白 */
+    padding: 8px 12px;
+
+    /* 薄い緑色の枠線 */
+    border: 1px solid #cbd5c9;
+
+    /* 角を丸くする */
+    border-radius: 8px;
+
+    /* 背景色 */
+    background-color: #fff;
+
+    /* 文字色 */
+    color: #294c3a;
+
+    /* サイト全体と同じフォントを使用する */
+    font-family: inherit;
+
+    /* 文字サイズ */
+    font-size: 16px;
+
+    /* マウスカーソルを指の形にする */
+    cursor: pointer;
+
+}
+
+/* 数量変更ボタン */
+
+.cart-quantity-form button {
+
+    /* 内側の余白 */
+    padding: 10px 16px;
+
+    /* 枠線をなくす */
+    border: none;
+
+    /* 角を丸くする */
+    border-radius: 8px;
+
+    /* 淡い緑色の背景 */
+    background-color: #e7eee3;
+
+    /* 文字色 */
+    color: #345849;
+
+    /* サイト全体と同じフォント */
+    font-family: inherit;
+
+    /* 文字サイズ */
+    font-size: 14px;
+
+    /* 文字を少し太くする */
+    font-weight: 600;
+
+    /* マウスカーソルを指の形にする */
+    cursor: pointer;
+
+    /* 背景色を滑らかに変化させる */
+    transition: background-color 0.2s;
+
+}
+
+/* マウスを乗せたとき */
+
+.cart-quantity-form button:hover {
+
+    background-color: #d5e3d3;
+
+}
+
+/* 削除フォーム */
+
+.cart-remove-form {
+
+    /* 上に余白を設ける */
+    margin-top: 12px;
+
+}
+
+/* 削除ボタン */
+
+.cart-remove-form button {
+
+    /* 内側の余白 */
+    padding: 8px 0;
+
+    /* 枠線をなくす */
+    border: none;
+
+    /* 背景を透明にする */
+    background-color: transparent;
+
+    /* 控えめな文字色 */
+    color: #66736b;
+
+    /* サイト全体と同じフォント */
+    font-family: inherit;
+
+    /* 文字サイズ */
+    font-size: 14px;
+
+    /* 下線を付ける */
+    text-decoration: underline;
+
+    /* マウスカーソルを指の形にする */
+    cursor: pointer;
+
+}
+
+/* マウスを乗せたとき */
+
+.cart-remove-form button:hover {
+
+    /* 削除操作であることを赤色で示す */
+    color: #b54343;
+
+}
+
+/* 商品カードの下部 */
+
+.cart-item-bottom {
+
+    /* 削除ボタンと小計を横並びにする */
+    display: flex;
+
+    /* 左右の端にそれぞれ配置する */
+    justify-content: space-between;
+
+    /* 上下の位置を中央で揃える */
+    align-items: center;
+
+    /* 要素同士の間隔 */
+    gap: 12px;
+
+    /* 横幅が足りなければ折り返す */
+    flex-wrap: wrap;
+
+    /* 上に余白を設ける */
+    margin-top: 16px;
+
+}
+
+/* 下部に配置した削除フォームの余白を調整 */
+
+.cart-item-bottom .cart-remove-form {
+
+    margin-top: 0;
+
+}
+
+/* 商品ごとの小計 */
+
+.cart-subtotal {
+
+    /* 文字サイズ */
+    font-size: 14px;
+
+    /* 文字色 */
+    color: #66736b;
+
+}
+
+/* 小計の金額 */
+
+.cart-subtotal span {
+
+    /* 金額の文字を大きくする */
+    font-size: 22px;
+
+    /* 金額の文字を太くする */
+    font-weight: 700;
+
+    /* 文字色 */
+    color: #294c3a;
+
+}
+
+/* 合計金額周辺のボックス */
+
+.cart-summary {
+
+    /* 淡い緑色の背景 */
+    background-color: #e7eee3;
+
+    /* 角を丸くする */
+    border-radius: 12px;
+
+    /* 内側の余白 */
+    padding: 24px;
+
+    /* 上に余白を設ける */
+    margin-top: 32px;
+
+}
+
+/* 合計金額の横並び */
+
+.cart-total {
+
+    /* 横並びにする */
+    display: flex;
+
+    /* 左右の端に配置する */
+    justify-content: space-between;
+
+    /* 上下の位置を中央で揃える */
+    align-items: center;
+
+    /* 下に余白を設ける */
+    margin-bottom: 24px;
+
+}
+
+/* 合計金額の見出し */
+
+.cart-total h2 {
+
+    font-size: 20px;
+
+}
+
+/* 合計金額の数値 */
+
+.cart-total p {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+}
+
+/* お買い物を続けるボタン */
+
+.continue-shopping {
+
+    /* ブロック要素にする */
+    display: block;
+
+    /* 横幅いっぱいに広げる */
+    width: 100%;
+
+    /* 内側の余白 */
+    padding: 14px 24px;
+
+    /* 背景色 */
+    background-color: #fff;
+
+    /* 枠線 */
+    border: 1px solid #426b53;
+
+    /* 角を丸くする */
+    border-radius: 8px;
+
+    /* 文字を中央に配置する */
+    text-align: center;
+
+    /* 文字色 */
+    color: #345849;
+
+    /* 文字を太くする */
+    font-weight: 600;
+
+    /* 背景色を滑らかに変化させる */
+    transition: background-color 0.2s;
+
+}
+
+/* マウスを乗せたとき */
+
+.continue-shopping:hover {
+
+    background-color: #f3f6f1;
+
+}
+
+
+
+/* カートのエラーメッセージ */
+
+.error-message {
+
+    /* 薄い赤色の背景 */
+    background-color: #fff1ef;
+
+    /* 赤系の枠線 */
+    border: 1px solid #e5b9b4;
+
+    /* 文字色 */
+    color: #a33b35;
+
+    /* 角を丸くする */
+    border-radius: 8px;
+
+    /* 内側の余白 */
+    padding: 16px;
+
+    /* 下に余白を設ける */
+    margin-bottom: 24px;
+
+    /* 文字サイズ */
+    font-size: 14px;
+
+    /* 文字を少し太くする */
+    font-weight: 600;
+
+}
+
+
+/* =================================
+   カート画面のスマートフォン対応
+================================= */
+
+@media (max-width: 600px) {
+
+    .cart-section {
+
+        /* カート全体の余白を小さくする */
+        padding: 32px 16px;
+
+    }
+
+    .cart-section h1 {
+
+        /* カート画面のタイトルを小さくする */
+        font-size: 22px;
+
+        /* タイトル下の余白を調整する */
+        margin-bottom: 20px;
+
+    }
+
+    .cart-item {
+
+        /* 商品カードの内側の余白を小さくする */
+        padding: 16px;
+
+        /* 画像と商品情報の間隔を狭くする */
+        gap: 12px;
+
+        /* 商品カード同士の間隔を調整する */
+        margin-bottom: 16px;
+
+    }
+
+    .cart-item-image {
+
+        /* 商品画像を小さくする */
+        width: 80px;
+
+    }
+
+    .cart-item-info h2 {
+
+        /* 商品名の文字サイズを調整する */
+        font-size: 18px;
+
+    }
+
+    .cart-quantity-form {
+
+        /* 数量変更フォームの間隔を調整する */
+        gap: 6px;
+
+    }
+
+    .cart-quantity-form button {
+
+        /* ボタンの内側の余白を調整する */
+        padding: 10px 12px;
+
+    }
+
+    .cart-item-bottom {
+
+        /* 削除ボタンと小計の間隔を調整する */
+        gap: 8px;
+
+    }
+
+    .cart-subtotal {
+
+        /* 小計を右寄せにする */
+        margin-left: auto;
+
+    }
+
+    .cart-subtotal span {
+
+        /* 小計の金額の文字サイズを調整する */
+        font-size: 20px;
+
+    }
+
+    .cart-summary {
+
+        /* 合計金額ボックスの余白を調整する */
+        padding: 16px;
+
+        margin-top: 24px;
+
+    }
+
+    .cart-total h2 {
+
+        /* 合計金額の見出しを小さくする */
+        font-size: 18px;
+
+    }
+
+    .cart-total p {
+
+        /* 合計金額の文字サイズを調整する */
+        font-size: 24px;
+
+    }
+
+    .error-message {
+
+        /* エラーメッセージの余白を調整する */
+        padding: 12px;
+
+    }
+
+} /* カート画面のスマートフォン対応終了 */
+
