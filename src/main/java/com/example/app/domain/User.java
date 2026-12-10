@@ -5,7 +5,7 @@ import lombok.Data;
 @Data
 public class User {
 private int id;
-String loginId;
-String loginPass;
+private String loginId;
+private String loginPass;
 
 }
