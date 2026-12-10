@@ -2,3 +2,26 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.app.mapper.MemberMapper">
+
+<!--会員情報を登録する-->
+<insert id="insertMember"
+useGeneratedKeys="true"
+keyProperty="id">
+
+insert into members(user_id,name,address,email)
+values(#{userId},#{name},#{address},#{email})
+
+</insert>
+
+<!--ユーザーIDから会員情報を取得する-->
+<select id="selectMemberByUserId"
+	resultType="com.example.app.domain.Member">
+
+
+select id,user_id,name,address,email
+from members
+where user_id=#{userId}
+
+</select>
+
+</mapper>
