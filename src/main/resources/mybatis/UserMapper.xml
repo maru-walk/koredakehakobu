@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.example.app.mapper.">
+<mapper namespace="com.example.app.mapper.UserMapper">
+
+<!--ログイン情報を保持する-->
+<insert id="insertUser"
+  useGeneratedKeys="true"
+  keyProperty="id">
+  
+  insert into users(login_id,login_pass)
+  values (#{loginId},#{loginPass})
+  
+  </insert>
+
+<!--ログインIDからユーザー情報を取得する-->
+<select id="selectUserByLoginId"
+	resultType="com.example.app.domain.User">
+
+select id,login_id,login_pass
+from users
+where login_id=#{loginId}
+
+</select>
 
 </mapper>
