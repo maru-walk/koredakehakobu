@@ -1,20 +1,36 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale-1.0">
-<title>|これだけ運ぶ</title>
-<link rel="stylesheet" th:href="@{css/style.css}" />
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<title>会員登録|これだけ運ぶ</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}" />
 </head>
+
 <body>
-<main class="register-main">
-<h1>会員登録フォーム</h1>
-<form th:action="@{/registerForm}"
-      th:text="${registerForm}"
-      method="">
-//入力欄は次回制作する
-	
-</form>
-</main>
+	<main class="register-main">
+		<h1>会員登録フォーム</h1>
+		<form th:action="@{/register}" th:object="${registerForm}" method="post">
+
+			<!--ログインID-->
+			<div class="form-group">
+				<label for="loginId">ログインID</label>
+				<input type="text" th:field="*{loginId}">
+
+			</div>
+			<!--	パスワード-->
+			<div class="form-group">
+				<label for="loginPass">パスワード</label>
+				<input type="password" th:field="*{loginPass}">
+			</div>
+			<!--確認用パスワード-->
+			<div class="form-group">
+				<label for="reLoginPass">確認用パスワード</label>
+				<input type="password" th:field="*{reLoginPass}">
+			</div>
+		</form>
+	</main>
 </body>
+
 </html>
