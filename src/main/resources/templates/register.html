@@ -11,6 +11,10 @@
 <body>
 	<main class="register-main">
 		<h1>会員登録フォーム</h1>
+<!--エラーメッセージ-->
+<p th:if="${errorMessage}"
+   th:text="${errorMessage}"
+   class="error-message"></p>
 		<form th:action="@{/register}" th:object="${registerForm}" method="post">
 
 			<!--ログインID-->
@@ -29,25 +33,37 @@
 				<label for="reLoginPass">確認用パスワード</label>
 				<input type="password" th:field="*{reLoginPass}">
 			</div>
-		<!--氏名-->
-		<div class="form-group">
-			<label for="">氏名</label>
-			<input type=""
-			th:="*{}">
-			
-		</div>
-<!--		住所-->
-<div class="form-group">
-	<label for="">住所</label>
-		<input type="" th:="*{}">
-		</div>
-<!--		メールアドレス-->
-<div class="form-group">
-	<label for="">メールアドレス</label>
-	<input type="email"
-				th:field="*{email}">
-		</div>
+			<!--氏名-->
+			<div class="form-group">
+				<label for="name">氏名</label>
+				<input type="text" th:field="*{name}">
+
+			</div>
+			<!--住所-->
+			<div class="form-group">
+				<label for="address">住所</label>
+				<input type="text" th:field="*{address}">
+			</div>
+			<!--メールアドレス-->
+			<div class="form-group">
+				<label for="email">メールアドレス</label>
+				<input type="email" th:field="*{email}">
+			</div>
+<!--			会員登録ボタン-->
+<button type="submit"
+		class="register-button">
+	会員登録する
+</button>
 		</form>
+<!--リンク-->
+		<div class="register-links">
+			<a th:href="@{/login}">
+			すでに会員の方はこちら
+			</a>
+			<a th:href="@{/}">
+			商品一覧へ戻る
+				</a>
+		</div>
 	</main>
 </body>
 
