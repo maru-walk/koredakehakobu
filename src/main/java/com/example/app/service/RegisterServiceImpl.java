@@ -68,7 +68,26 @@ public class RegisterServiceImpl implements RegisterService {
 				|| form.getEmail().isBlank()) {
 			return false;
 		}
-		//ここから
+
+		//ログインIDの文字数チェック
+		if (form.getLoginId().length() > 50) {
+			return false;
+		}
+
+		//氏名の文字数チェック
+		if (form.getName().length() > 50) {
+			return false;
+		}
+
+		//住所の文字数チェック
+		if (form.getAddress().length() > 255) {
+			return false;
+		}
+		//メールアドレスの文字数チェック
+		if (form.getEmail().length() > 255) {
+			return false;
+		}
+
 		//パスワードの一致チェック
 		if (!form.getLoginPass().equals(form.getReLoginPass())) {
 			return false;
